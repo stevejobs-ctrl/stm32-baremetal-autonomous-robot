@@ -15,9 +15,6 @@
 #include "ultrasonic.h"
 #include "navigation.h"
 
-#define STOP_CM  4
-#define RESUME_CM 15      // hysteresis: must clear 15 cm before driving again
-#define DRIVE_CCR 800     // ~80% duty, tune to your motor
 int main(void)
 {
 	  gpioinit();

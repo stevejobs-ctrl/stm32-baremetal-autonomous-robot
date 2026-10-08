@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> FORWARD
+    FORWARD --> STOP : obstacle under 20 cm
+    STOP --> BACKWARD : after 250 ms
+    BACKWARD --> RIGHT : clear 40 cm or 2 s, odd turns
+    BACKWARD --> LEFT : clear 40 cm or 2 s, even turns
+    RIGHT --> FORWARD : after 900 ms
+    LEFT --> FORWARD : after 900 ms
+    classDef go fill:#c8e6c9,stroke:#2e7d32,color:#000
+    classDef halt fill:#ffcdd2,stroke:#c62828,color:#000
+    classDef turn fill:#ffe0b2,stroke:#ef6c00,color:#000
+    class FORWARD go
+    class STOP,BACKWARD halt
+    class LEFT,RIGHT turn

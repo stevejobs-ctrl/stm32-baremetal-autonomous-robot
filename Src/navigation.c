@@ -31,9 +31,9 @@ struct state_transition
 static const struct state_transition state_transitions[] =
 {
     { STATE_FORWARD,  STATE_EVENT_OBSTACLE, STATE_STOP     },
-    { STATE_STOP,     STATE_EVENT_TIMEOUT,  STATE_BACKWORD },
-    { STATE_BACKWORD, STATE_EVENT_CLEAR,    STATE_RIGHT    },  // RIGHT becomes LEFT on alternate runs
-    { STATE_BACKWORD, STATE_EVENT_TIMEOUT,  STATE_RIGHT    },
+    { STATE_STOP,     STATE_EVENT_TIMEOUT,  STATE_BACKWARD },
+    { STATE_BACKWARD, STATE_EVENT_CLEAR,    STATE_RIGHT    },  // RIGHT becomes LEFT on alternate runs
+    { STATE_BACKWARD, STATE_EVENT_TIMEOUT,  STATE_RIGHT    },
     { STATE_RIGHT,    STATE_EVENT_TIMEOUT,  STATE_FORWARD  },
     { STATE_LEFT,     STATE_EVENT_TIMEOUT,  STATE_FORWARD  },
 };
@@ -70,7 +70,7 @@ static void state_enter(struct state_machine_data *data, state_e to)
         data->deadline_ms = ms_ticks + STOP_MS;
         break;
 
-    case STATE_BACKWORD:               // keep last_distance: it is still the close reading
+    case STATE_BACKWARD:               // keep last_distance: it is still the close reading
         straight();
         backward();
         setspeed(DRIVE_CCR);
@@ -104,7 +104,7 @@ static state_event_e process_input(const struct state_machine_data *data)
             return STATE_EVENT_OBSTACLE;
         break;
 
-    case STATE_BACKWORD:
+    case STATE_BACKWARD:
         if (get_distance() >= CLEAR_CM)
             return STATE_EVENT_CLEAR;
         if (late >= 0)

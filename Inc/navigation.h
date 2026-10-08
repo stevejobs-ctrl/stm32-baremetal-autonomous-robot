@@ -9,7 +9,7 @@ typedef enum
     STATE_FORWARD = 0,
     STATE_LEFT,
     STATE_RIGHT,
-    STATE_BACKWORD,
+    STATE_BACKWARD,
 
     STATE_STOP,
 } state_e;
